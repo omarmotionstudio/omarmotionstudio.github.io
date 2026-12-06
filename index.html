@@ -309,6 +309,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 
 <script>
 {
+try{if(location.search||location.hash)history.replaceState(null,'',location.pathname)}catch(e){}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const t=document.getElementById(id);if(!t)return;e.preventDefault();if(id==='top')scrollTo({top:0,behavior:'smooth'});else t.scrollIntoView({behavior:'smooth'})});
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PANES={
