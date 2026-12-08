@@ -256,6 +256,38 @@ html[dir=rtl] #prog{transform-origin:100% 50%}
 .shine::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),transparent 0 62%,var(--cy) 78%,#fff 86%,transparent 94%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinA 3.2s linear infinite;pointer-events:none}
 @keyframes spinA{to{--a:360deg}}
 .mo-hide{opacity:0}
+/* client work: a real, live project (not a concept) */
+.cw-head{display:flex;flex-direction:column;align-items:flex-start}
+.live{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;border:1px solid rgba(92,240,160,.35);background:rgba(92,240,160,.08);color:#7ff5b4;font-weight:800;font-size:13px;letter-spacing:.02em;margin-bottom:18px}
+.live i{width:8px;height:8px;border-radius:50%;background:#5cf0a0;box-shadow:0 0 0 0 rgba(92,240,160,.6);animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(92,240,160,.55)}80%,100%{box-shadow:0 0 0 10px rgba(92,240,160,0)}}
+.case{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;margin-top:44px;padding:clamp(18px,3vw,40px);border-radius:30px;background:radial-gradient(120% 90% at 0% 0%,rgba(206,189,164,.10),transparent 55%),linear-gradient(160deg,rgba(84,242,255,.05),rgba(139,43,226,.06));border:1px solid var(--line);position:relative;overflow:hidden}
+.stage2{position:relative;aspect-ratio:16/12.4;direction:ltr}
+.stage2 figure{position:absolute;margin:0}
+.stage2 img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.d-lap{left:0;top:0;width:76%}
+.d-lap .scr{aspect-ratio:16/10;border:9px solid #1a1f38;border-bottom-width:11px;border-radius:14px 14px 0 0;overflow:hidden;background:#2e2a2b;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.d-lap::after{content:"";display:block;height:12px;margin:0 -7%;border-radius:0 0 18px 18px;background:linear-gradient(#323a5e,#151a33)}
+.d-pad{right:0;bottom:3%;width:55%;aspect-ratio:1180/820;border:8px solid #10142a;border-radius:20px;overflow:hidden;background:#f4ede3;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.d-ph{bottom:0;width:19.5%;aspect-ratio:390/844;border:5px solid #0b0f22;border-radius:22px;overflow:hidden;background:#2e2a2b;box-shadow:0 26px 60px rgba(0,0,0,.6);animation:bob 6s ease-in-out infinite}
+.d-ph.a{left:2%}
+.d-ph.b{left:23.5%;bottom:-2%;animation-delay:-3s}
+.ring{position:absolute;right:0;top:16%;display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:rgba(13,18,48,.9);backdrop-filter:blur(10px);border:1px solid var(--line);font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 18px 40px rgba(0,0,0,.45);animation:bob 5s ease-in-out infinite;direction:inherit}
+.ring i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#cebda4;color:#2e2a2b;font-style:normal;flex:none}
+.ring small{display:block;color:var(--mut);font-weight:500;font-size:11px}
+.case-info .meta{display:flex;align-items:center;gap:12px;color:var(--mut);font-weight:700;font-size:14px}
+.case-info .meta b{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#2e2a2b;border:1px solid rgba(206,189,164,.35);flex:none}
+.case-info .meta b img{width:30px;height:auto}
+.case-info h3{font-size:clamp(22px,2.4vw,30px);font-weight:800;margin-top:18px;line-height:1.25}
+.case-info>p{color:var(--mut);margin-top:12px;font-size:17px}
+.case-info ul{list-style:none;margin-top:20px;display:grid;gap:12px}
+.case-info li{display:flex;gap:12px;align-items:flex-start}
+.case-info li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:radial-gradient(circle,#cebda4 0 30%,rgba(206,189,164,.2) 32%)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700;color:var(--mut)}
+.case-info .cta{margin-top:26px}
+@media(max-width:900px){.case{grid-template-columns:1fr}}
+@media(max-width:600px){.ring{font-size:11px;padding:7px 10px;top:12%}.ring i{width:24px;height:24px}.d-ph{border-width:3px;border-radius:14px}.d-pad{border-width:5px;border-radius:12px}.d-lap .scr{border-width:5px;border-bottom-width:7px}}
 @media(prefers-reduced-motion:reduce){.mo-hide{opacity:1!important}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.ln{stroke-dashoffset:0}}
 </style>
 </head>
@@ -269,7 +301,7 @@ html[dir=rtl] #prog{transform-origin:100% 50%}
 <div id="prog" aria-hidden="true"></div>
 <nav id="nav"><div class="in">
   <a class="logo" href="#top">OM</a>
-  <div class="links"><a href="#services" data-k="nServices"></a><a href="#work" data-k="nWork"></a><a href="#process" data-k="nProcess"></a><a href="#faq" data-k="nFaq"></a></div>
+  <div class="links"><a href="#services" data-k="nServices"></a><a href="#clients" data-k="nClients"></a><a href="#work" data-k="nWork"></a><a href="#process" data-k="nProcess"></a><a href="#faq" data-k="nFaq"></a></div>
   <button class="lang" id="lang" type="button">عربي</button>
   <a class="btn b1 mag" href="https://ig.me/m/omar.motionstudio" data-k="nDm"></a>
 </div></nav>
@@ -305,6 +337,27 @@ html[dir=rtl] #prog{transform-origin:100% 50%}
 <section class="band" id="services"><div class="in">
   <h2 class="rv" data-k="sT"></h2><p class="lead rv" data-k="sP"></p>
   <div class="bento" id="bento"></div>
+</div></section>
+
+<section class="band" id="clients"><div class="in">
+  <div class="cw-head rv"><span class="live"><i></i><span data-k="cwLive"></span></span><h2 data-k="cwT"></h2><p class="lead" data-k="cwP"></p></div>
+  <article class="case rv">
+    <div class="stage2">
+      <figure class="d-lap"><div class="scr"><img src="work/dailycup/home.webp" width="1600" height="1000" loading="lazy" decoding="async" data-alt="aHome" alt=""></div></figure>
+      <figure class="d-pad"><img src="work/dailycup/barista.webp" width="1400" height="973" loading="lazy" decoding="async" data-alt="aBar" alt=""></figure>
+      <figure class="d-ph a"><img src="work/dailycup/order.webp" width="540" height="1169" loading="lazy" decoding="async" data-alt="aOrder" alt=""></figure>
+      <figure class="d-ph b"><img src="work/dailycup/ready.webp" width="540" height="1169" loading="lazy" decoding="async" data-alt="aReady" alt=""></figure>
+      <div class="ring" aria-hidden="true"><i>☕</i><div><span data-k="rgT"></span><small data-k="rgS"></small></div></div>
+    </div>
+    <div class="case-info">
+      <div class="meta"><b><img src="work/dailycup/mark.png" width="60" height="36" alt=""></b><span data-k="dcMeta"></span></div>
+      <h3 data-k="dcT"></h3>
+      <p data-k="dcP"></p>
+      <ul id="dcList"></ul>
+      <div class="chips" id="dcTags"></div>
+      <div class="cta"><a class="btn b1 mag" href="https://dailycupkw.cafe" target="_blank" rel="noopener"><span data-k="dcVisit"></span><span class="arw">→</span></a></div>
+    </div>
+  </article>
 </div></section>
 
 <section class="band" id="work"><div class="in">
@@ -357,20 +410,28 @@ book:'<div class="pane p-book"><h4>Glow Salon <small>Book an appointment</small>
 dash:'<div class="pane p-dash"><div class="dside"><b>Saffron</b><span>Orders</span><span>Menu</span><span>Tables</span></div><div class="dmain"><h4>Today\'s orders</h4><div class="dcols"><div class="dcol"><small>New</small><div class="dcard mv">Machboos ×2</div><div class="dcard">Harees</div></div><div class="dcol"><small>Cooking</small><div class="dcard">Mutabbaq</div><div class="dcard">Balaleet</div></div><div class="dcol"><small>Ready</small><div class="dcard">Luqaimat</div></div></div></div></div>',
 motion:'<div class="pane p-motion"><svg viewBox="0 0 640 300"><path d="M40 230 C 160 230 200 120 320 120 S 520 60 600 60" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="30" stroke-linecap="round"/><path class="ln" d="M40 230 C 160 230 200 120 320 120 S 520 60 600 60" fill="none" stroke="#54F2FF" stroke-width="4" stroke-linecap="round"/><rect class="car" x="-14" y="-8" width="28" height="16" rx="5" fill="#fff"/><text x="40" y="70" fill="#fff" font-family="Unbounded,sans-serif" font-size="30" font-weight="700">Explained in seconds.</text></svg></div>'};
 const T={
-en:{nServices:'Services',nWork:'Concepts',nProcess:'How it works',nFaq:'FAQ',nDm:'DM me',avail:'Taking new projects',h1a:'I build',h1c:'for your business.',heroP:'Websites, online stores, booking systems and motion graphics videos for small businesses, in Arabic and English. One person from the first message to launch.',ctaDm:'Message me on Instagram',ctaWork:'See concepts',heroNote:'Send the word INFO and the details come straight back.',fl1:'New order #1048',fl2:'Booking confirmed',
+en:{nServices:'Services',nClients:'Client work',nWork:'Concepts',nProcess:'How it works',nFaq:'FAQ',nDm:'DM me',avail:'Taking new projects',h1a:'I build',h1c:'for your business.',heroP:'Websites, online stores, booking systems and motion graphics videos for small businesses, in Arabic and English. One person from the first message to launch.',ctaDm:'Message me on Instagram',ctaWork:'See concepts',heroNote:'Send the word INFO and the details come straight back.',fl1:'New order #1048',fl2:'Booking confirmed',
 roll:['websites','online stores','booking systems','motion videos'],
 sT:'What I build',sP:'Seven services that work together, so your business looks and runs as one.',
+cwLive:'Live project',cwT:'Client work',cwP:'Real businesses running every day on what I built.',
+dcMeta:'Daily Cup · Speciality coffee house · Kuwait',dcT:'Website, online ordering and a cashier system for a drive-thru coffee shop',dcP:'Customers order from their phone and pick up from their car. The team runs every order from two iPads, and the customer’s phone rings the moment the coffee is ready.',dcVisit:'Visit the live site',rgT:'Order ready',rgS:'Phone rings at the table',
+aHome:'Daily Cup website home page',aBar:'Daily Cup barista screen on an iPad with new, preparing and ready orders',aOrder:'Daily Cup online ordering page on a phone',aReady:'Order ready alert on the customer’s phone',
 wT:'Concept work',wP:'Designs made for invented businesses to show the style and the thinking. Every one is labelled as a concept.',cLbl:'CONCEPT',
 mT:'Motion graphics',mP:'Short animated videos that explain a service, a product or a route in seconds. My YouTube channel Road Decoded is made the same way.',mBtn:'Watch on YouTube',
 pT:'How we work',fT:'Questions',fP:'If yours is not here, send INFO on Instagram.',
 eT:"Let's build yours",eP:'Tell me what your business needs and I will reply with a clear plan.',eMail:'Email me'},
-ar:{nServices:'الخدمات',nWork:'التصاميم',nProcess:'شلون نشتغل',nFaq:'أسئلة',nDm:'راسلني',avail:'أستقبل مشاريع جديدة',h1a:'أسوي لمشروعك',h1c:'بستايل يبيض الوجه',heroP:'مواقع ومتاجر إلكترونية وأنظمة حجز وفيديوهات موشن غرافيك للمشاريع الصغيرة، بالعربي والإنجليزي، وشخص واحد معاك من أول رسالة لين الإطلاق',ctaDm:'راسلني بالانستقرام',ctaWork:'شوف التصاميم',heroNote:'أرسل كلمة تفاصيل ويوصلك كل شي',fl1:'طلب جديد #1048',fl2:'تم تأكيد الحجز',
+ar:{nServices:'الخدمات',nClients:'أعمالي',nWork:'التصاميم',nProcess:'شلون نشتغل',nFaq:'أسئلة',nDm:'راسلني',avail:'أستقبل مشاريع جديدة',h1a:'أسوي لمشروعك',h1c:'بستايل يبيض الوجه',heroP:'مواقع ومتاجر إلكترونية وأنظمة حجز وفيديوهات موشن غرافيك للمشاريع الصغيرة، بالعربي والإنجليزي، وشخص واحد معاك من أول رسالة لين الإطلاق',ctaDm:'راسلني بالانستقرام',ctaWork:'شوف التصاميم',heroNote:'أرسل كلمة تفاصيل ويوصلك كل شي',fl1:'طلب جديد #1048',fl2:'تم تأكيد الحجز',
 roll:['مواقع','متاجر إلكترونية','أنظمة حجز','فيديوهات موشن'],
 sT:'شنو أسوي لمشروعك',sP:'سبع خدمات تشتغل مع بعض، عشان مشروعك يبين ويشتغل كأنه شي واحد',
+cwLive:'مشروع شغال الحين',cwT:'شغل حقيقي لعملاء',cwP:'مشاريع حقيقية شغالة كل يوم على اللي سويته',
+dcMeta:'Daily Cup · قهوة مختصة · الكويت',dcT:'موقع وطلب اونلاين ونظام كاشير لقهوة فيها طلبات سيارات',dcP:'الزبون يطلب من جواله ويستلم من سيارته، والفريق يدير كل الطلبات من ايبادين، وجوال الزبون يرن اول ما تجهز قهوته',dcVisit:'شوف الموقع',rgT:'طلبك جاهز',rgS:'الجوال يرن على الطاولة',
+aHome:'الصفحة الرئيسية لموقع Daily Cup',aBar:'شاشة الباريستا على الايباد فيها طلبات جديدة وقيد التحضير وجاهزة',aOrder:'صفحة الطلب الاونلاين على الجوال',aReady:'تنبيه طلبك جاهز على جوال الزبون',
 wT:'تصاميم تجريبية',wP:'تصاميم لمشاريع وهمية توضح الستايل وطريقة التفكير، وكلها مكتوب عليها إنها تجريبية',cLbl:'تصميم تجريبي',
 mT:'موشن غرافيك',mP:'فيديوهات قصيرة متحركة تشرح خدمة أو منتج أو طريق بثواني، وقناتي Road Decoded باليوتيوب مسوية بنفس الطريقة',mBtn:'شوف باليوتيوب',
 pT:'شلون نشتغل',fT:'أسئلة تتكرر',fP:'إذا سؤالك مو موجود، أرسل كلمة تفاصيل بالانستقرام',
 eT:'خلنا نبني مشروعك',eP:'قول لي شنو يحتاج مشروعك وأرد عليك بخطة واضحة',eMail:'راسلني بالإيميل'}};
+const DC={en:{list:['Website with a menu that updates live from the cashier','Online ordering for drive-thru or in-store pickup, with live order tracking','Cashier and barista screens on two iPads: new, preparing, ready','An NFC sticker on the counter: the customer taps, sits down, and their phone rings when the order is ready','Sales reports, stock alerts and menu editing in one place'],tags:['Website','Online ordering','Cashier system','NFC','Arabic','dailycupkw.cafe']},
+ar:{list:['موقع ومنيو يتحدث على طول من الكاشير','طلب اونلاين واستلام من السيارة او داخل القهوة، مع تتبع الطلب لحظة بلحظة','شاشة كاشير وباريستا على ايبادين: جديد، قيد التحضير، جاهز','ملصق NFC على الكاونتر: الزبون يقرب جواله ويجلس، ويرن جواله لما يجهز طلبه','تقارير مبيعات وتنبيهات مخزون وتعديل المنيو من مكان واحد'],tags:['موقع','طلب اونلاين','نظام كاشير','NFC','عربي','dailycupkw.cafe']}};
 const ROLLPANE=['web','store','book','motion'];
 const ic={web:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',store:'<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>',ui:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/>',book:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M9 16l2 2 4-4"/>',motion:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',social:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/>',voice:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'};
 const S={en:[['web','Websites & landing pages','A clear site that says what you do and how to reach you.','v1'],['store','Online stores','Products, cart and orders in one place you own.'],['ui','UI / UX design','Screens for apps and dashboards that are easy to use.'],['motion','Motion graphics videos','Short videos that explain your service in seconds.','v2'],['book','Booking & order systems','Fewer messages back and forth, every booking in its place.'],['social','Social media design','Posts, carousels and covers in one consistent look.'],['voice','Arabic & English voiceover','A voice for your ad or video in either language.']],
@@ -429,6 +490,9 @@ function set(l){
   $('#bento').innerHTML=S[l].map(s=>'<div class="cell rv'+(s[3]?' w2':'')+'"><div class="ic"><svg viewBox="0 0 24 24">'+ic[s[0]]+'</svg></div><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p>'+(s[3]?VIZ[s[3]]:'')+'</div>').join('');
   $('#tabs').innerHTML=TABN[l].map((t,i)=>'<button class="tab" role="tab" type="button" data-i="'+i+'">'+esc(t)+'</button>').join('');
   concept(ct);
+  $('#dcList').innerHTML=DC[l].list.map(x=>'<li>'+esc(x)+'</li>').join('');
+  $('#dcTags').innerHTML=DC[l].tags.map(x=>'<span>'+esc(x)+'</span>').join('');
+  $$('[data-alt]').forEach(e=>{e.alt=T[l][e.dataset.alt]});
   $$('#steps .step').forEach(e=>e.remove());
   $('#steps').insertAdjacentHTML('beforeend',P[l].map((s,i)=>'<div class="step rv"><div class="num">0'+(i+1)+'</div><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div>').join(''));
   $('#qa').innerHTML=Q[l].map((q,i)=>'<details'+(i===0?' open':'')+'><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join('');
@@ -478,6 +542,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
   if(h.indexOf('ig.me/')>-1||h.indexOf('instagram.com')>-1)track('contact_clicked',{channel:'instagram',placement:place,lang:L});
   else if(h.indexOf('mailto:')===0)track('contact_clicked',{channel:'email',placement:place,lang:L});
   else if(h.indexOf('youtube.com')>-1)track('youtube_clicked',{placement:place,lang:L});
+  else if(h.indexOf('dailycupkw.cafe')>-1)track('client_work_clicked',{project:'Daily Cup',lang:L});
 },true);
 $('#lang').addEventListener('click',()=>track('language_switched',{to:L}));
 $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)track('concept_viewed',{concept:C.en[+t.dataset.i][1]})});
