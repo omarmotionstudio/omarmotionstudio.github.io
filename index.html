@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233B4BFF'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='24' fill='white'%3EOM%3C/text%3E%3C/svg%3E">
 <title>Omar Motion Studio | Websites, online stores and motion graphics</title>
-<meta name="claude:search" content="A dark, animated studio website for a freelance designer: a 3D laptop and phone showing concept websites, an online store, a booking system and motion graphics, then services, concept work, process, questions and a contact call. Arabic and English with a language switch. Like a creative agency or portfolio landing page.">
+<meta name="claude:search" content="A dark, animated studio website for a freelance designer: a 3D neon hallway with the services running along its walls, then services, concept work, process, questions and a contact call. Arabic and English with a language switch. Like a creative agency or portfolio landing page.">
 <link rel="canonical" href="https://omarmotionstudio.github.io/">
 <meta property="og:url" content="https://omarmotionstudio.github.io/">
 <meta property="og:image" content="https://omarmotionstudio.github.io/og.jpg">
@@ -35,7 +35,7 @@
 <style>
 /* VOICE occasion: a studio site that has to impress in the first second
    IDEA the hero is a live demo: each service appears working on the devices as its name rolls in
-   PICTURE laptop + phone in 3D that tilt with the cursor, screens cycling site, store, booking, motion; phone runs the INFO chat
+   PICTURE a 3D neon hallway, the services in Arabic and English running along its walls toward the visitor
    COLOUR night navy ground, electric blue to violet light, cyan accent
    TYPE Unbounded display + Plus Jakarta Sans text, Alexandria for Arabic
    LAYOUT laptop: words left, device stage right; phone: words, stage, buttons */
@@ -97,6 +97,31 @@ html[dir=rtl] .roll span{left:auto;right:0}
 .hero .cta,.cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero .cta{margin-top:34px}
 .note{margin-top:18px;font-size:14px;color:var(--mut)}
+/* HALL hero: a 3D neon hallway, the services run along its walls (built from 21st.dev "3D Animation", restyled) */
+.hero.hall{--W:max(100vw,820px);--H:clamp(640px,100svh,940px);--D:calc(var(--W)*1.5);min-height:var(--H);margin-top:-72px;padding-top:96px;padding-bottom:64px;background:var(--bg);-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.hall-stage{position:absolute;left:50%;top:0;width:var(--W);height:var(--H);transform:translateX(-50%);perspective:calc(var(--W)*.62);direction:ltr;animation:hSway 12s ease-in-out infinite,hHue 16s ease-in-out infinite}
+.hall-cube{position:absolute;inset:0;transform-style:preserve-3d}
+.hf{position:absolute}
+.hf-top{left:0;top:0;width:var(--W);height:var(--D);transform-origin:50% 0;transform:rotateX(-90deg);background:repeating-linear-gradient(180deg,transparent 0 9%,rgba(84,242,255,.85) 9% 9.6%) #070b1c;border-left:3px solid var(--cy);border-right:3px solid var(--cy);-webkit-mask-image:linear-gradient(#000 8%,transparent 90%);mask-image:linear-gradient(#000 8%,transparent 90%)}
+.hf-bottom{left:0;bottom:0;width:var(--W);height:var(--D);transform-origin:50% 100%;transform:rotateX(90deg);background:radial-gradient(ellipse 30% 60% at 50% 100%,rgba(84,242,255,.28),transparent 70%),repeating-linear-gradient(0deg,transparent 0 9%,rgba(84,242,255,.14) 9% 9.6%) #050814;-webkit-mask-image:linear-gradient(0deg,#000 8%,transparent 90%);mask-image:linear-gradient(0deg,#000 8%,transparent 90%)}
+.hf-back{left:0;top:0;width:var(--W);height:var(--H);transform:translateZ(calc(var(--D)*-1));background:radial-gradient(ellipse at center,rgba(84,242,255,.45),rgba(59,75,255,.35) 38%,var(--bg) 72%)}
+.hw{top:0;width:var(--D);height:var(--H);overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--H)*.05);border-top:3px solid var(--cy);border-bottom:3px solid var(--cy)}
+.hf-left{left:0;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#0e1433,var(--bg) 80%);-webkit-mask-image:linear-gradient(90deg,#000 8%,transparent 90%);mask-image:linear-gradient(90deg,#000 8%,transparent 90%)}
+.hf-right{right:0;transform-origin:100% 50%;transform:rotateY(-90deg);background:linear-gradient(270deg,#0e1433,var(--bg) 80%);-webkit-mask-image:linear-gradient(270deg,#000 8%,transparent 90%);mask-image:linear-gradient(270deg,#000 8%,transparent 90%)}
+.ht{display:flex;width:max-content;white-space:nowrap;animation:hFlow 34s linear infinite}
+.ht span{padding:0 .3em}.ht b{color:var(--cy);font-weight:inherit}
+.ht-big{font:700 calc(var(--H)*.19)/1.1 Unbounded,sans-serif;color:rgba(169,177,216,.6)}
+.ht-sm{font:600 calc(var(--H)*.09)/1.3 Unbounded,sans-serif;color:rgba(84,242,255,.3);animation-duration:26s}
+.ht-ar{font-family:Alexandria,sans-serif;font-weight:700;line-height:1.3}
+.ht.rev{animation-direction:reverse}
+.hall-shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 48% 44% at 50% 54%,rgba(6,9,20,.9),rgba(6,9,20,.72) 48%,rgba(6,9,20,0)),linear-gradient(rgba(6,9,20,.85),rgba(6,9,20,0) 16%)}
+.hero.hall .in{z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center}
+.hero.hall .lead{margin-inline:auto}.hero.hall .cta{justify-content:center}
+.hero.hall .roll span{left:0;right:0;text-align:center}
+@keyframes hFlow{to{transform:translateX(-50%)}}
+@keyframes hSway{0%,100%{perspective-origin:44% 47%}50%{perspective-origin:56% 53%}}
+@keyframes hHue{50%{filter:hue-rotate(-40deg)}}
+@media (prefers-reduced-motion:reduce){.hall-stage,.ht{animation:none}}
 .stage{position:relative;aspect-ratio:1.12;perspective:1400px}
 .rig{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform:rotateY(-10deg) rotateX(6deg)}
 .lap{position:absolute;left:0;top:10%;width:86%}
@@ -341,8 +366,22 @@ html[dir=rtl] #prog{transform-origin:100% 50%}
 </div></nav>
 
 <main id="main">
-<section class="hero band" id="top"><div class="gridbg"></div><div class="in">
-  <div>
+<section class="hero hall band" id="top">
+  <div class="hall-stage" aria-hidden="true"><div class="hall-cube">
+    <div class="hf hf-top"></div>
+    <div class="hf hf-bottom"></div>
+    <div class="hf hf-back"></div>
+    <div class="hf hw hf-left">
+      <div class="ht ht-big"><span>WEBSITES <b>·</b> ONLINE STORES <b>·</b> BOOKING SYSTEMS <b>·</b> MOTION GRAPHICS <b>·</b> UI / UX <b>·</b></span><span>WEBSITES <b>·</b> ONLINE STORES <b>·</b> BOOKING SYSTEMS <b>·</b> MOTION GRAPHICS <b>·</b> UI / UX <b>·</b></span></div>
+      <div class="ht ht-sm ht-ar rev"><span dir="rtl">مواقع · متاجر إلكترونية · أنظمة حجز · فيديو موشن غرافيك · فويس أوفر عربي وإنجليزي ·</span><span dir="rtl">مواقع · متاجر إلكترونية · أنظمة حجز · فيديو موشن غرافيك · فويس أوفر عربي وإنجليزي ·</span></div>
+    </div>
+    <div class="hf hw hf-right">
+      <div class="ht ht-big ht-ar rev"><span dir="rtl">عربي وإنجليزي <b>·</b> من الكويت للعالم <b>·</b> شخص واحد من أول رسالة لين الإطلاق <b>·</b></span><span dir="rtl">عربي وإنجليزي <b>·</b> من الكويت للعالم <b>·</b> شخص واحد من أول رسالة لين الإطلاق <b>·</b></span></div>
+      <div class="ht ht-sm"><span>ARABIC &amp; ENGLISH · MADE IN KUWAIT · SOCIAL MEDIA DESIGN · ONE PERSON FROM FIRST MESSAGE TO LAUNCH ·</span><span>ARABIC &amp; ENGLISH · MADE IN KUWAIT · SOCIAL MEDIA DESIGN · ONE PERSON FROM FIRST MESSAGE TO LAUNCH ·</span></div>
+    </div>
+  </div></div>
+  <div class="hall-shade" aria-hidden="true"></div>
+  <div class="in">
     <span class="avail"><span class="dot"></span><span data-k="avail">Taking new projects</span></span>
     <h1><span data-k="h1a">I build</span><span class="roll" id="roll"><span class="grad on">websites</span></span><span data-k="h1c">for your business.</span></h1>
     <p class="lead" data-k="heroP">Websites, online stores, booking systems and motion graphics videos for small businesses, in Arabic and English. One person from the first message to launch.</p>
@@ -352,19 +391,7 @@ html[dir=rtl] #prog{transform-origin:100% 50%}
     </div>
     <p class="note" data-k="heroNote">Send the word INFO and the details come straight back.</p>
   </div>
-  <div class="stage" id="stage" aria-label="Concept designs on a laptop and a phone">
-    <div class="rig" id="rig">
-      <div class="lap"><div class="scr"><div class="view" id="hv"></div></div><div class="base"></div></div>
-      <div class="ph"><div class="chat">
-        <div class="chead"><i>OM</i><div>omar.motionstudio</div></div>
-        <div class="cbody" id="chat"><div class="bub me">INFO</div><div class="typing"><span></span><span></span><span></span></div><div class="bub them">Hi, this is Omar. Tell me what you need: a website, online store, booking system or motion video.</div></div>
-      </div></div>
-      <div class="float f1"><i>B</i><div><b data-k="fl1"></b><small>Sourdough ×2</small></div></div>
-      <div class="float f2"><i>✓</i><div><b data-k="fl2"></b><small>Thu · 5:00 PM</small></div></div>
-      <div class="ctag">CONCEPT</div>
-    </div>
-  </div>
-</div></section>
+</section>
 
 <div class="mq" aria-hidden="true"><div class="track" id="mq"></div></div>
 
@@ -469,7 +496,7 @@ wT:'Concept work',wP:'Designs made for invented businesses to show the style and
 mT:'Motion graphics',mP:'Short animated videos that explain a service, a product or a route in seconds. My YouTube channel Road Decoded is made the same way.',mBtn:'Watch on YouTube',
 pT:'How we work',fT:'Questions',nPricing:'Packages',prT:'Packages',prP:'Clear prices for coffee shops and restaurants, in Kuwaiti dinar. One payment per package.',prNote:'Delivery apps can take up to 17% of every order. Your own ordering page pays no app commission.',careT:'Monthly care',careP:'Starts the first month after launch.',careOwn:'Paid by the business, in its own name: the domain, Tap fees on each payment and the iPads. Every account stays in the business’s name.',offTag:'Opening offer',offT:'The first 3 businesses get more for the same price',offP:'3 months of monthly care free, plus programmed NFC stickers with the Full system, in return for showing your project on my page.',offBtn:'Claim a spot',fP:'If yours is not here, send INFO on Instagram.',
 eT:"Let's build yours",eP:'Tell me what your business needs and I will reply with a clear plan.',eMail:'Email me'},
-ar:{nServices:'الخدمات',nClients:'أعمالي',nWork:'التصاميم',nProcess:'شلون نشتغل',nFaq:'أسئلة',nDm:'راسلني',avail:'أستقبل مشاريع جديدة',h1a:'أسوي لمشروعك',h1c:'بستايل يبيض الوجه',heroP:'مواقع ومتاجر إلكترونية وأنظمة حجز وفيديوهات موشن غرافيك للمشاريع الصغيرة، بالعربي والإنجليزي، وشخص واحد معاك من أول رسالة لين الإطلاق',ctaDm:'راسلني بالانستقرام',ctaWork:'شوف التصاميم',heroNote:'أرسل كلمة تفاصيل ويوصلك كل شي',fl1:'طلب جديد #1048',fl2:'تم تأكيد الحجز',
+ar:{nServices:'الخدمات',nClients:'أعمالي',nWork:'التصاميم',nProcess:'شلون نشتغل',nFaq:'أسئلة',nDm:'راسلني',avail:'أستقبل مشاريع جديدة',h1a:'أصمم',h1c:'لمشروعك',heroP:'مواقع ومتاجر إلكترونية وأنظمة حجز وفيديوهات موشن غرافيك للمشاريع الصغيرة، بالعربي والإنجليزي، وشخص واحد معاك من أول رسالة لين الإطلاق',ctaDm:'راسلني بالانستقرام',ctaWork:'شوف التصاميم',heroNote:'أرسل كلمة تفاصيل ويوصلك كل شي',fl1:'طلب جديد #1048',fl2:'تم تأكيد الحجز',
 roll:['مواقع','متاجر إلكترونية','أنظمة حجز','فيديوهات موشن'],
 sT:'شنو أسوي لمشروعك',sP:'سبع خدمات تشتغل مع بعض، عشان مشروعك يبين ويشتغل كأنه شي واحد',
 cwLive:'مشروع شغال الحين',cwT:'شغل حقيقي لعملاء',cwP:'مشاريع حقيقية شغالة كل يوم على اللي سويته',
@@ -498,14 +525,14 @@ ar:{kd:'دينار',mo:'دينار بالشهر',ask:'اسألني عن هالب
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches;
 let L='en',ri=0,ct=0,io=null;
 const keys=Object.keys(PANES);
-document.getElementById('hv').innerHTML=keys.map(k=>PANES[k]).join('');
+const hv=document.getElementById('hv');if(hv)hv.innerHTML=keys.map(k=>PANES[k]).join('');
 const hp={};$$('#hv .pane').forEach((e,i)=>{hp[keys[i]]=e});
 function roll(){
   const w=$$('#roll span');if(!w.length)return;
   w.forEach(s=>s.classList.remove('on','out'));
   const prev=(ri+w.length-1)%w.length;if(prev!==ri)w[prev].classList.add('out');
   w[ri].classList.add('on');
-  keys.forEach(k=>hp[k].classList.remove('on'));hp[ROLLPANE[ri]].classList.add('on');
+  keys.forEach(k=>{if(hp[k])hp[k].classList.remove('on')});if(hp[ROLLPANE[ri]])hp[ROLLPANE[ri]].classList.add('on');
   ri=(ri+1)%w.length;
 }
 function concept(i){
@@ -556,7 +583,7 @@ function set(l){
   observe();motionize();spot();onScroll();
 }
 function chat(){
-  const b=$$('#chat > *');b.forEach(x=>x.classList.remove('show'));
+  const b=$$('#chat > *');if(b.length<3)return;b.forEach(x=>x.classList.remove('show'));
   setTimeout(()=>b[0].classList.add('show'),500);
   setTimeout(()=>b[1].classList.add('show'),1200);
   setTimeout(()=>{b[1].classList.remove('show');b[2].classList.add('show')},2500);
@@ -574,9 +601,10 @@ addEventListener('scroll',onScroll,{passive:true});
 if(fine&&!calm){
   addEventListener('pointermove',e=>{
     document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px');
-    const r=$('#stage').getBoundingClientRect();if(r.bottom<0)return;
+    const sg=$('#stage'),rg=$('#rig');if(!sg||!rg)return;
+    const r=sg.getBoundingClientRect();if(r.bottom<0)return;
     const x=(e.clientX-(r.left+r.width/2))/r.width,y=(e.clientY-(r.top+r.height/2))/r.height;
-    $('#rig').style.transform='rotateY('+(-10+x*14)+'deg) rotateX('+(6-y*10)+'deg)';
+    rg.style.transform='rotateY('+(-10+x*14)+'deg) rotateX('+(6-y*10)+'deg)';
   });
   $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.2)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'});b.addEventListener('pointerleave',()=>{b.style.transform=''})});
 }
@@ -586,9 +614,8 @@ try{L=localStorage.getItem('lang')||((navigator.language||'').indexOf('ar')===0?
 set(L);chat();
 if(MO&&!calm){
   try{MO.animate([$('.avail'),$('.hero h1'),$('.hero .lead'),$('.hero .cta'),$('.hero .note')],{opacity:[0,1],transform:['translateY(24px)','translateY(0px)']},{delay:MO.stagger(.09,{startDelay:.1}),duration:.8,ease:EZ});
-  MO.animate('#stage',{opacity:[0,1],scale:[.94,1]},{duration:1.1,delay:.25,ease:EZ});
-  MO.scroll(p=>{$('#prog').style.transform='scaleX('+p+')'});
-  MO.scroll(MO.animate('#stage',{y:[0,-60]},{ease:'linear'}),{target:$('.hero'),offset:['start start','end start']});}catch(e){}
+  MO.animate('.hall-stage',{opacity:[0,1]},{duration:1.4,delay:.1,ease:EZ});
+  MO.scroll(p=>{$('#prog').style.transform='scaleX('+p+')'});}catch(e){}
 }
 if(!calm){setInterval(roll,2600);setInterval(chat,7000)}else{$$('#chat > .bub').forEach(b=>b.classList.add('show'))}
 /* PostHog events: which contact button people press, language, concepts */
