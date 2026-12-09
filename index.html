@@ -289,6 +289,40 @@ html[dir=rtl] #prog{transform-origin:100% 50%}
 @media(max-width:900px){.case{grid-template-columns:1fr}}
 @media(max-width:600px){.ring{font-size:11px;padding:7px 10px;top:12%}.ring i{width:24px;height:24px}.d-ph{border-width:3px;border-radius:14px}.d-pad{border-width:5px;border-radius:12px}.d-lap .scr{border-width:5px;border-bottom-width:7px}}
 @media(prefers-reduced-motion:reduce){.mo-hide{opacity:1!important}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.ln{stroke-dashoffset:0}}
+/* packages */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:30px;border-radius:26px;background:var(--card);border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.plan:hover{border-color:rgba(84,242,255,.35);transform:translateY(-4px)}
+.plan.hot{background:linear-gradient(#0b1030,#0b1030) padding-box,linear-gradient(135deg,var(--cy),var(--blue) 45%,var(--vio)) border-box;border:1.5px solid transparent;box-shadow:0 30px 80px rgba(59,75,255,.28)}
+.plan .tag{position:absolute;top:-14px;inset-inline-start:24px;padding:6px 14px;border-radius:14px;background:linear-gradient(90deg,var(--blue),var(--vio));font-weight:800;font-size:13px}
+.plan h3{font-size:22px;font-weight:800}
+.plan .sub{color:var(--mut);font-size:15px;margin-top:4px}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:22px}
+.price b{font-family:Unbounded,sans-serif;font-size:clamp(40px,4vw,50px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.price span{color:var(--mut);font-weight:700}
+.plan ul{list-style:none;margin:22px 0 26px;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:11px;align-content:start;flex:1}
+.plan li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:radial-gradient(circle,var(--cy) 0 30%,rgba(84,242,255,.18) 32%)}
+.plan .btn{width:100%;justify-content:center}
+.pr-note{margin-top:24px;display:inline-flex;gap:10px;align-items:center;padding:10px 16px;border-radius:14px;border:1px solid rgba(84,242,255,.3);background:rgba(84,242,255,.06);color:#d6ecff;font-weight:600;font-size:15px;max-width:100%}
+.pr-note::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--cy)}
+.care{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px 28px;align-items:center;padding:30px;border-radius:26px;border:1px solid var(--line);background:var(--card)}
+.care h3{font-size:22px;font-weight:800}.care>div>p{color:var(--mut);margin-top:6px}
+.care-prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.care-prices div{padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.care-prices small{display:block;color:var(--mut);font-size:13px;font-weight:700}
+.care-prices b{font-family:Unbounded,sans-serif;font-size:26px;font-weight:800}.care-prices em{font-style:normal;color:var(--mut);font-size:13px;font-weight:700;margin-inline-start:6px}
+.care .chips{grid-column:1/-1;margin-top:0}
+.care-own{grid-column:1/-1;color:var(--mut);font-size:14px}
+.offer{margin-top:22px;position:relative;overflow:hidden;border-radius:26px;padding:30px;display:flex;gap:20px 28px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(120deg,rgba(84,242,255,.12),rgba(139,43,226,.2));border:1px solid rgba(84,242,255,.3)}
+.offer::after{content:"";position:absolute;width:320px;height:320px;inset-inline-end:-110px;top:-170px;border-radius:50%;border:44px solid rgba(255,255,255,.06);pointer-events:none}
+.offer>div{position:relative;z-index:1;max-width:62ch}
+.offer-tag{display:inline-block;padding:5px 12px;border-radius:12px;background:#fff;color:var(--navy);font-weight:800;font-size:13px}
+.offer h3{font-size:clamp(20px,2.2vw,26px);font-weight:800;margin-top:12px;line-height:1.3}
+.offer p{color:rgba(255,255,255,.85);margin-top:6px}
+.offer .btn{position:relative;z-index:1}
+@media(max-width:900px){.plans,.care{grid-template-columns:1fr}}
+@media(max-width:600px){.plan,.care,.offer{padding:24px}.care-prices{grid-template-columns:1fr}.offer .btn{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -301,7 +335,7 @@ html[dir=rtl] #prog{transform-origin:100% 50%}
 <div id="prog" aria-hidden="true"></div>
 <nav id="nav"><div class="in">
   <a class="logo" href="#top">OM</a>
-  <div class="links"><a href="#services" data-k="nServices"></a><a href="#clients" data-k="nClients"></a><a href="#work" data-k="nWork"></a><a href="#process" data-k="nProcess"></a><a href="#faq" data-k="nFaq"></a></div>
+  <div class="links"><a href="#services" data-k="nServices"></a><a href="#clients" data-k="nClients"></a><a href="#work" data-k="nWork"></a><a href="#process" data-k="nProcess"></a><a href="#pricing" data-k="nPricing"></a><a href="#faq" data-k="nFaq"></a></div>
   <button class="lang" id="lang" type="button">عربي</button>
   <a class="btn b1 mag" href="https://ig.me/m/omar.motionstudio" data-k="nDm"></a>
 </div></nav>
@@ -382,6 +416,21 @@ html[dir=rtl] #prog{transform-origin:100% 50%}
   <div class="steps" id="steps"><div class="rail"><i id="railf"></i></div></div>
 </div></section>
 
+<section class="band" id="pricing"><div class="in">
+  <div class="rv"><h2 data-k="prT"></h2><p class="lead" data-k="prP"></p><p class="pr-note" data-k="prNote"></p></div>
+  <div class="plans" id="plans"></div>
+  <div class="care rv">
+    <div><h3 data-k="careT"></h3><p data-k="careP"></p></div>
+    <div class="care-prices" id="carePrices"></div>
+    <div class="chips" id="careChips"></div>
+    <p class="care-own" data-k="careOwn"></p>
+  </div>
+  <div class="offer rv">
+    <div><span class="offer-tag" data-k="offTag"></span><h3 data-k="offT"></h3><p data-k="offP"></p></div>
+    <a class="btn b1 mag" href="https://ig.me/m/omar.motionstudio"><span data-k="offBtn"></span><span class="arw">→</span></a>
+  </div>
+</div></section>
+
 <section class="band" id="faq"><div class="in faq">
   <div class="rv"><h2 data-k="fT"></h2><p class="lead" data-k="fP"></p></div>
   <div id="qa" class="rv"></div>
@@ -418,7 +467,7 @@ dcMeta:'Daily Cup · Speciality coffee house · Kuwait',dcT:'Website, online ord
 aHome:'Daily Cup website home page',aBar:'Daily Cup barista screen on an iPad with new, preparing and ready orders',aOrder:'Daily Cup online ordering page on a phone',aReady:'Order ready alert on the customer’s phone',
 wT:'Concept work',wP:'Designs made for invented businesses to show the style and the thinking. Every one is labelled as a concept.',cLbl:'CONCEPT',
 mT:'Motion graphics',mP:'Short animated videos that explain a service, a product or a route in seconds. My YouTube channel Road Decoded is made the same way.',mBtn:'Watch on YouTube',
-pT:'How we work',fT:'Questions',fP:'If yours is not here, send INFO on Instagram.',
+pT:'How we work',fT:'Questions',nPricing:'Packages',prT:'Packages',prP:'Clear prices for coffee shops and restaurants, in Kuwaiti dinar. One payment per package.',prNote:'Delivery apps can take up to 17% of every order. Your own ordering page pays no app commission.',careT:'Monthly care',careP:'Starts the first month after launch.',careOwn:'Paid by the business, in its own name: the domain, Tap fees on each payment and the iPads. Every account stays in the business’s name.',offTag:'Opening offer',offT:'The first 3 businesses get more for the same price',offP:'3 months of monthly care free, plus programmed NFC stickers with the Full system, in return for showing your project on my page.',offBtn:'Claim a spot',fP:'If yours is not here, send INFO on Instagram.',
 eT:"Let's build yours",eP:'Tell me what your business needs and I will reply with a clear plan.',eMail:'Email me'},
 ar:{nServices:'الخدمات',nClients:'أعمالي',nWork:'التصاميم',nProcess:'شلون نشتغل',nFaq:'أسئلة',nDm:'راسلني',avail:'أستقبل مشاريع جديدة',h1a:'أسوي لمشروعك',h1c:'بستايل يبيض الوجه',heroP:'مواقع ومتاجر إلكترونية وأنظمة حجز وفيديوهات موشن غرافيك للمشاريع الصغيرة، بالعربي والإنجليزي، وشخص واحد معاك من أول رسالة لين الإطلاق',ctaDm:'راسلني بالانستقرام',ctaWork:'شوف التصاميم',heroNote:'أرسل كلمة تفاصيل ويوصلك كل شي',fl1:'طلب جديد #1048',fl2:'تم تأكيد الحجز',
 roll:['مواقع','متاجر إلكترونية','أنظمة حجز','فيديوهات موشن'],
@@ -428,7 +477,7 @@ dcMeta:'Daily Cup · قهوة مختصة · الكويت',dcT:'موقع وطلب
 aHome:'الصفحة الرئيسية لموقع Daily Cup',aBar:'شاشة الباريستا على الايباد فيها طلبات جديدة وقيد التحضير وجاهزة',aOrder:'صفحة الطلب الاونلاين على الجوال',aReady:'تنبيه طلبك جاهز على جوال الزبون',
 wT:'تصاميم تجريبية',wP:'تصاميم لمشاريع وهمية توضح الستايل وطريقة التفكير، وكلها مكتوب عليها إنها تجريبية',cLbl:'تصميم تجريبي',
 mT:'موشن غرافيك',mP:'فيديوهات قصيرة متحركة تشرح خدمة أو منتج أو طريق بثواني، وقناتي Road Decoded باليوتيوب مسوية بنفس الطريقة',mBtn:'شوف باليوتيوب',
-pT:'شلون نشتغل',fT:'أسئلة تتكرر',fP:'إذا سؤالك مو موجود، أرسل كلمة تفاصيل بالانستقرام',
+pT:'شلون نشتغل',fT:'أسئلة تتكرر',nPricing:'الباقات',prT:'الباقات',prP:'أسعار واضحة للقهاوي والمطاعم بالدينار الكويتي، ودفعة وحدة لكل باقة',prNote:'تطبيقات التوصيل تقدر تاخذ لين 17٪ من كل طلب، وصفحة الطلب الخاصة فيك ما عليها عمولة تطبيق',careT:'الاشتراك الشهري',careP:'يبدأ من أول شهر بعد الإطلاق',careOwn:'على حساب المحل وباسمه، الدومين ورسوم Tap على كل عملية والايبادين، وكل الحسابات تبقى باسم المحل',offTag:'عرض الافتتاح',offT:'أول 3 محلات ياخذون أكثر بنفس السعر',offP:'3 شهور اشتراك مجاني، وملصقات NFC مبرمجة وجاهزة مع النظام الكامل، مقابل إني أعرض مشروعكم بصفحتي',offBtn:'احجز مكانك',fP:'إذا سؤالك مو موجود، أرسل كلمة تفاصيل بالانستقرام',
 eT:'خلنا نبني مشروعك',eP:'قول لي شنو يحتاج مشروعك وأرد عليك بخطة واضحة',eMail:'راسلني بالإيميل'}};
 const DC={en:{list:['Website with a menu that updates live from the cashier','Online ordering for drive-thru or in-store pickup, with live order tracking','Cashier and barista screens on two iPads: new, preparing, ready','An NFC sticker on the counter: the customer taps, sits down, and their phone rings when the order is ready','Sales reports, stock alerts and menu editing in one place'],tags:['Website','Online ordering','Cashier system','NFC','Arabic','dailycupkw.cafe']},
 ar:{list:['موقع ومنيو يتحدث على طول من الكاشير','طلب اونلاين واستلام من السيارة او داخل القهوة، مع تتبع الطلب لحظة بلحظة','شاشة كاشير وباريستا على ايبادين: جديد، قيد التحضير، جاهز','ملصق NFC على الكاونتر: الزبون يقرب جواله ويجلس، ويرن جواله لما يجهز طلبه','تقارير مبيعات وتنبيهات مخزون وتعديل المنيو من مكان واحد'],tags:['موقع','طلب اونلاين','نظام كاشير','NFC','عربي','dailycupkw.cafe']}};
@@ -442,8 +491,10 @@ ar:[['store','متجر إلكتروني لمخبز','منيو الزبون يط�
 const TABN={en:['Online store','Booking system','Orders dashboard'],ar:['متجر إلكتروني','نظام حجز','لوحة طلبات']};
 const P={en:[['Message me','Tell me what you need on Instagram or by email.'],['A clear plan','I reply with what I will build and how.'],['Design & build','The design first, then the build.'],['Launch','Your site or video goes live.']],
 ar:[['راسلني','قول لي شنو تحتاج بالانستقرام أو الإيميل'],['خطة واضحة','أرد عليك بشنو بسوي وشلون'],['التصميم والتنفيذ','التصميم أول، وبعدين التنفيذ'],['الإطلاق','موقعك أو فيديوك ينزل للناس']]};
-const Q={en:[['Do you work outside Kuwait?','Yes, with clients anywhere.'],['Arabic or English?','Both, in design and in voiceover.'],['How much does it cost and how long does it take?','It depends on the project. Send INFO and I will reply with a clear plan.'],['What do I need to send you?','What your business does, what you want the site or video to do, and any logo or photos you already have.']],
-ar:[['تشتغل برا الكويت؟','إي، مع عملاء من كل مكان'],['عربي ولا إنجليزي؟','الثنين، بالتصميم وبالصوت'],['كم السعر وكم المدة؟','على حسب المشروع، أرسل تفاصيل وأرد عليك بخطة واضحة'],['شنو أرسل لك؟','شنو يسوي مشروعك، وشنو تبي الموقع أو الفيديو يسوي، وأي شعار أو صور عندك']]};
+const Q={en:[['Do you work outside Kuwait?','Yes, with clients anywhere.'],['Arabic or English?','Both, in design and in voiceover.'],['How much does it cost and how long does it take?','Packages for coffee shops and restaurants start at 350 KD, see Packages above. For anything else, send INFO and I will reply with a clear plan.'],['What do I need to send you?','What your business does, what you want the site or video to do, and any logo or photos you already have.']],
+ar:[['تشتغل برا الكويت؟','إي، مع عملاء من كل مكان'],['عربي ولا إنجليزي؟','الثنين، بالتصميم وبالصوت'],['كم السعر وكم المدة؟','باقات القهاوي والمطاعم تبدأ من 350 دينار، شوفها فوق بقسم الباقات، وأي مشروع ثاني أرسل تفاصيل وأرد عليك بخطة واضحة'],['شنو أرسل لك؟','شنو يسوي مشروعك، وشنو تبي الموقع أو الفيديو يسوي، وأي شعار أو صور عندك']]};
+const PL={en:{kd:'KD',mo:'KD / month',ask:'Ask about this package',hot:'Everything in one place',plans:[['Website','Your business online','350',['A design made for your business, not a template','Arabic and English with a language switch','Your menu, photos and prices','Built for phones first','Connected to your own domain']],['Website + ordering','Customers order and pay from their phone','650',['Everything in the Website package','Orders from the car or inside','Online payment by KNET and card through Tap','Order tracking and an “I’m at the window” button','A screen that receives orders live']],['Full system','Your whole shop runs on iPads','1200',['Everything in Website + ordering','Cashier and barista screens','Sales reports, stock and alerts','Edit your menu and prices yourself','NFC waiting page: the customer’s phone rings when the order is ready','Set up on your shop’s iPads'],1]],care:[['Website','15'],['Website + ordering','20'],['Full system','25']],chips:['Hosting and running','Small edits every month','Quick fixes','Data backups']},
+ar:{kd:'دينار',mo:'دينار بالشهر',ask:'اسألني عن هالباقة',hot:'كل شي بمكان واحد',plans:[['الموقع','واجهة محلك على النت','350',['تصميم خاص بمحلك مو قالب جاهز','عربي وانجليزي بزر تبديل','منيو وصور وأسعار محلك','مصمم للجوال أول','ربط الدومين باسم محلك']],['الموقع والطلب','الزبون يطلب ويدفع من جواله','650',['كل اللي بباقة الموقع','طلب من السيارة او داخل المحل','دفع اونلاين بالكي نت والبطاقات عن طريق Tap','تتبع الطلب وزر «وصلت» عند النافذة','شاشة تستقبل فيها الطلبات لحظة بلحظة']],['النظام الكامل','محلك كله يمشي من ايبادين','1200',['كل اللي بباقة الموقع والطلب','شاشة كاشير وشاشة باريستا','تقارير مبيعات ومخزون مع تنبيهات','تعدل المنيو والأسعار بنفسك','صفحة انتظار NFC، جوال الزبون يرن لما يجهز طلبه','تركيب النظام على ايبادين المحل'],1]],care:[['الموقع','15'],['الموقع والطلب','20'],['النظام الكامل','25']],chips:['استضافة وتشغيل','تعديلات بسيطة كل شهر','حل أي خلل بسرعة','نسخ احتياطي للبيانات']}};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches;
 let L='en',ri=0,ct=0,io=null;
 const keys=Object.keys(PANES);
@@ -495,6 +546,10 @@ function set(l){
   $$('[data-alt]').forEach(e=>{e.alt=T[l][e.dataset.alt]});
   $$('#steps .step').forEach(e=>e.remove());
   $('#steps').insertAdjacentHTML('beforeend',P[l].map((s,i)=>'<div class="step rv"><div class="num">0'+(i+1)+'</div><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div>').join(''));
+  const pl=PL[l];
+  $('#plans').innerHTML=pl.plans.map(p=>'<article class="plan rv'+(p[4]?' hot':'')+'">'+(p[4]?'<span class="tag">'+esc(pl.hot)+'</span>':'')+'<h3>'+esc(p[0])+'</h3><p class="sub">'+esc(p[1])+'</p><div class="price"><b>'+p[2]+'</b><span>'+esc(pl.kd)+'</span></div><ul>'+p[3].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><a class="btn '+(p[4]?'b1':'b2')+'" href="https://ig.me/m/omar.motionstudio">'+esc(pl.ask)+'</a></article>').join('');
+  $('#carePrices').innerHTML=pl.care.map(c=>'<div><small>'+esc(c[0])+'</small><b>'+c[1]+'</b><em>'+esc(pl.mo)+'</em></div>').join('');
+  $('#careChips').innerHTML=pl.chips.map(x=>'<span>'+esc(x)+'</span>').join('');
   $('#qa').innerHTML=Q[l].map((q,i)=>'<details'+(i===0?' open':'')+'><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join('');
   $('#lang').textContent=l==='ar'?'English':'عربي';
   try{localStorage.setItem('lang',l)}catch(e){}
