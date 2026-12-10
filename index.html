@@ -366,9 +366,9 @@ let restLast=false;
 function tick(){if(!autoOn||Date.now()<held)return;const n=P[L].length,next=(step+1)%n;
   if(step===n-1&&!restLast){restLast=true;return}restLast=false;
   if(next===0){trk.style.setProperty('--dur','600ms');step=0;drawSteps();return}
-  trk.style.setProperty('--dur','2000ms');trk.style.setProperty('--p',next/(n-1));
-  clearTimeout(arriveT);arriveT=setTimeout(()=>{if(autoOn&&Date.now()>=held){step=next;drawSteps()}},2000)}
-function startAuto(){if(calm||autoOn)return;autoOn=true;tickT=setInterval(tick,3600)}
+  trk.style.setProperty('--dur','900ms');trk.style.setProperty('--p',next/(n-1));
+  clearTimeout(arriveT);arriveT=setTimeout(()=>{if(autoOn&&Date.now()>=held){step=next;drawSteps()}},900)}
+function startAuto(){if(calm||autoOn)return;autoOn=true;tickT=setInterval(tick,3000)}
 function stopAuto(){autoOn=false;clearInterval(tickT);clearTimeout(arriveT)}
 if('IntersectionObserver' in window&&!calm){const procIO=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?startAuto():stopAuto()}),{threshold:.35});procIO.observe($('#process'))}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto()});
