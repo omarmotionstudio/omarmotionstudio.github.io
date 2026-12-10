@@ -233,13 +233,16 @@ html[dir=rtl] .link svg{transform:scaleX(-1)}
 .steps{margin-top:clamp(40px,5vw,64px)}
 .track{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .track::before{content:"";position:absolute;top:9px;inset-inline:9px;height:1px;background:var(--line)}
-.track::after{content:"";position:absolute;top:9px;inset-inline-start:9px;height:1px;width:calc((100% - 18px) * var(--p,0));background:var(--acc);transition:width 450ms var(--ease)}
+.track::after{content:"";position:absolute;top:8.5px;inset-inline-start:9px;height:2px;border-radius:2px;width:calc((100% - 18px) * var(--p,0));background:var(--acc);transition:width var(--dur,450ms) var(--ease-io)}
 .st{position:relative;z-index:1;display:grid;justify-items:start;gap:14px;padding-bottom:6px;font-size:16px;color:var(--mut);transition:color 200ms ease}
 .st i{width:19px;height:19px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px #cdbfa9;transition:box-shadow 250ms var(--ease),background-color 250ms ease}
 .st.on{color:var(--ink);font-weight:500}
 .st.done i,.st.on i{background:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
 .st.on i{box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 16%,transparent)}
-.panel{margin-top:28px;max-width:560px;padding:26px 28px;border-radius:16px;background:var(--beige)}
+.panel{margin-top:28px;max-width:560px;min-height:156px;padding:26px 28px;border-radius:16px;background:var(--beige)}
+.panel>*{animation:pin 380ms var(--ease) both}
+.panel>*:nth-child(2){animation-delay:40ms}.panel>*:nth-child(3){animation-delay:80ms}
+@keyframes pin{from{opacity:0;transform:translateY(6px)}}
 .panel small{color:var(--mut);font-size:14px}
 .panel h3{margin-top:4px}
 .panel p{color:var(--mut);margin-top:6px}
@@ -357,7 +360,19 @@ function set(l){
   try{localStorage.setItem('lang',l)}catch(e){}
 }
 $('#svcList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;openSvc=openSvc===i?-1:i;$$('#svcList .item').forEach((it,j)=>{it.classList.toggle('open',j===openSvc);it.firstElementChild.setAttribute('aria-expanded',String(j===openSvc))})});
-$('#track').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;step=+b.dataset.i;drawSteps();const nb=$('#track [data-i="'+step+'"]');if(nb)nb.focus()});
+/* how we work plays by itself while it is on screen: the line runs to the next step, then that step lights and its text comes up; a tap takes over for a while */
+const trk=$('#track');let autoOn=false,held=0,tickT=null,arriveT=null;
+let restLast=false;
+function tick(){if(!autoOn||Date.now()<held)return;const n=P[L].length,next=(step+1)%n;
+  if(step===n-1&&!restLast){restLast=true;return}restLast=false;
+  if(next===0){trk.style.setProperty('--dur','600ms');step=0;drawSteps();return}
+  trk.style.setProperty('--dur','2000ms');trk.style.setProperty('--p',next/(n-1));
+  clearTimeout(arriveT);arriveT=setTimeout(()=>{if(autoOn&&Date.now()>=held){step=next;drawSteps()}},2000)}
+function startAuto(){if(calm||autoOn)return;autoOn=true;tickT=setInterval(tick,3600)}
+function stopAuto(){autoOn=false;clearInterval(tickT);clearTimeout(arriveT)}
+if('IntersectionObserver' in window&&!calm){const procIO=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?startAuto():stopAuto()}),{threshold:.35});procIO.observe($('#process'))}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto()});
+trk.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;clearTimeout(arriveT);held=Date.now()+7000;trk.style.setProperty('--dur','450ms');step=+b.dataset.i;drawSteps();const nb=$('#track [data-i="'+step+'"]');if(nb)nb.focus()});
 const nav=$('#nav');const onS=()=>nav.classList.toggle('s',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
 $('#lang').addEventListener('click',()=>set(L==='ar'?'en':'ar'));
 try{L=localStorage.getItem('lang')||((navigator.language||'').indexOf('ar')===0?'ar':'en')}catch(e){}
