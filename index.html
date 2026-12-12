@@ -78,6 +78,43 @@ html[dir=rtl] .btn svg{transform:scaleX(-1)}
 .mark .bar{fill:var(--acc)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* MOTION  GSAP for the scroll moments and Lenis for smooth wheel scrolling on a laptop (both served from /vendor).
+   Nothing is hidden until the script has loaded, and visitors who ask for less motion get the still page */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth iframe{pointer-events:none}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.prog{position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left center;pointer-events:none}
+html[dir=rtl] .prog{transform-origin:right center}
+.gs .gs-h,.gs .gs-k>*{opacity:0;transform:translateY(24px)}
+.gs .gs-img{clip-path:inset(0% 0% 100% 0%);transform:scale(1.08)}
+/* PHONE  most visitors come on a phone: a tighter rhythm with less empty space, the same design */
+@media (max-width:600px){
+.band{padding-block:60px}
+.hero{padding-top:108px;padding-bottom:52px}
+.hero .in{gap:40px}
+.lead{margin-top:12px}
+.cta{margin-top:26px}
+.case{margin-top:30px;gap:28px}
+.case ul{margin-top:16px}
+.case li{padding:10px 0;font-size:15.5px}
+.link{margin-top:18px}
+.steps{margin-top:30px}
+.panel{margin-top:22px;padding:20px 22px}
+.plans{gap:18px;margin-top:30px}
+.plan{padding:22px}
+.plan ul{margin-top:16px}
+.plan li{padding:9px 0}
+.care-line{margin:12px 0 18px}
+.adds{margin-top:30px;gap:16px}
+.add{padding:22px 18px;gap:22px;border-radius:20px}
+.add ul{margin-top:14px}
+.add li{padding:9px 0}
+.add-foot{margin-top:16px}
+footer{margin-top:56px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#work" data-k="skip">Skip to content</a>
@@ -123,7 +160,7 @@ html[dir=rtl] .links a::after{--o:right}
 nav .btn{min-height:44px;padding:0 20px;font-size:15px}
 @media (max-width:900px){.links{display:none}.lang{margin-inline-start:auto}.logo span{display:none}}
 </style>
-<nav id="nav"><div class="in">
+<nav id="nav"><i class="prog" aria-hidden="true"></i><div class="in">
   <a class="logo" href="#top" aria-label="Omar Motion Studio"><svg class="mark" viewBox="0 0 200 124" aria-hidden="true"><circle class="o" cx="50" cy="57" r="38"/><path class="m" d="M112 102 V24 L146 66 L180 24 V102"/><rect class="bar" x="10" y="114" width="66" height="8" rx="4"/></svg><span>Omar Motion Studio</span></a>
   <div class="links"><a href="#work" data-k="nWork"></a><a href="#services" data-k="nServices"></a><a href="#pricing" data-k="nPricing"></a><a href="#addons" data-k="nAdd"></a></div>
   <button class="lang" id="lang" type="button" lang="ar">عربي</button>
@@ -379,7 +416,7 @@ footer .mark .bar{fill:#f3eee6}
   <p class="lead" data-k="eP"></p>
   <div class="cta"><a class="btn b-solid" href="https://ig.me/m/omar.motionstudio"><span data-k="ctaDm"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn b-out" href="mailto:omar.motionstudio@gmail.com" data-k="eMail"></a></div>
   <p class="mail">omar.motionstudio@gmail.com</p>
-  <footer><svg class="mark" viewBox="0 0 200 124" aria-hidden="true"><circle class="o" cx="50" cy="57" r="38"/><path class="m" d="M112 102 V24 L146 66 L180 24 V102"/><rect class="bar" x="10" y="114" width="66" height="8" rx="4"/></svg><span>© 2026 Omar Motion Studio</span><a href="https://www.instagram.com/omar.motionstudio/">Instagram @omar.motionstudio</a></footer>
+  <footer><svg class="mark" viewBox="0 0 200 124" aria-hidden="true"><circle class="o" cx="50" cy="57" r="38" pathLength="1" transform="rotate(-90 50 57)"/><path class="m" pathLength="1" d="M112 102 V24 L146 66 L180 24 V102"/><rect class="bar" x="10" y="114" width="66" height="8" rx="4"/></svg><span>© 2026 Omar Motion Studio</span><a href="https://www.instagram.com/omar.motionstudio/">Instagram @omar.motionstudio</a></footer>
 </div></section>
 </main>
 
@@ -387,7 +424,7 @@ footer .mark .bar{fill:#f3eee6}
 {
 try{if(location.search||location.hash)history.replaceState(null,'',location.pathname)}catch(e){}
 const root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const t=document.getElementById(id);if(!t)return;e.preventDefault();const b=calm?'auto':'smooth';if(id==='top')scrollTo({top:0,behavior:b});else t.scrollIntoView({behavior:b})});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const t=document.getElementById(id);if(!t)return;e.preventDefault();const b=calm?'auto':'smooth',ln=window.omLenis;if(ln){ln.scrollTo(id==='top'?0:t);return}if(id==='top')scrollTo({top:0,behavior:b});else t.scrollIntoView({behavior:b})});
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
@@ -473,6 +510,94 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
 },true);
 $('#lang').addEventListener('click',()=>track('language_switched',{to:L}));
 }
+</script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script>
+/* motion: one entrance per block as it comes on screen, the work shots wipe in like a screen turning on,
+   the stamp card stamps, the numbers count, and the OM line draws itself again at the end.
+   Lenis smooths the wheel on a laptop only; phones keep their own scrolling */
+addEventListener('DOMContentLoaded',()=>{
+  const g=window.gsap,ST=window.ScrollTrigger;if(!g||!ST)return;
+  g.registerPlugin(ST);
+  const root=document.documentElement,q=(s,r)=>(r||document).querySelector(s),qa=(s,r)=>[...(r||document).querySelectorAll(s)];
+  /* the one line through the page: how far you have read */
+  g.to('.prog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.4}});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  root.classList.add('gs');
+  const E='expo.out',fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const once=(t,fn,start)=>{if(t)ST.create({trigger:t,start:start||'top 86%',once:true,onEnter:fn})};
+  const hide=els=>{els=els.filter(Boolean);els.forEach(e=>e.classList.add('gs-h'));return els};
+  const show=(els,o)=>g.to(els,Object.assign({opacity:1,y:0,duration:.9,ease:E,stagger:.07,onComplete(){els.forEach(e=>e.classList.remove('gs-h'))}},o));
+  /* lists that the language switch redraws: hidden through their container, and each row comes up as it reaches the screen,
+     so on a phone the stacked cards arrive one by one and side by side on a laptop they arrive together */
+  const lists=[];
+  const bind=r=>{r.tr.forEach(t=>t.kill());r.left=[...r.box.children];
+    r.tr=ST.batch(r.left,{start:'top 90%',once:true,onEnter:els=>{g.to(els,Object.assign({opacity:1,y:0,duration:.9,ease:E,stagger:.08,overwrite:true},r.o));
+      r.left=r.left.filter(e=>!els.includes(e));if(!r.left.length)setTimeout(()=>r.box.classList.remove('gs-k'),1200)}})};
+  const list=(box,o)=>{if(!box)return;box.classList.add('gs-k');const r={box,o,tr:[]};lists.push(r);bind(r)};
+
+  /* hero: the site frame and the phone drift apart as you leave, for depth */
+  const hs={trigger:'.hero',start:'top top',end:'bottom top',scrub:true};
+  g.to('.hero .frame',{yPercent:-5,ease:'none',scrollTrigger:hs});
+  g.to('.hero .pin',{yPercent:-18,ease:'none',scrollTrigger:Object.assign({},hs)});
+
+  /* section heads */
+  ['#work','#services','#process','#pricing','#addons'].forEach(id=>{const s=q(id);if(!s)return;
+    const els=hide([q('h2',s),q('.lead',s),q('.pr-note',s)]);once(els[0],()=>show(els))});
+
+  /* client work: the iPad and the phone come up, then their screens wipe in from the top */
+  const cs=q('.case');
+  if(cs){
+    const txt=hide([...cs.firstElementChild.children]),pad=q('.pad',cs),ph=q('.ph',cs),imgs=[q('img',pad),q('img',ph)];
+    hide([pad,ph]);imgs.forEach(i=>i.classList.add('gs-img'));
+    once(cs,()=>{g.timeline()
+      .add(show([pad,ph],{stagger:.14,duration:1}),0)
+      .fromTo(imgs,{clipPath:'inset(0% 0% 100% 0%)',scale:1.08},{clipPath:'inset(0% 0% 0% 0%)',scale:1,duration:1.15,ease:'power3.out',stagger:.14,
+        onComplete(){imgs.forEach(i=>{i.classList.remove('gs-img');g.set(i,{clearProps:'clipPath,transform'})})}},.18)
+      .add(show(txt,{stagger:.06}),.12)},'top 80%');
+    g.fromTo(ph,{yPercent:6},{yPercent:-6,ease:'none',scrollTrigger:{trigger:cs,start:'top bottom',end:'bottom top',scrub:true}});
+  }
+
+  /* services, packages */
+  list(q('#svcList'));
+  hide([q('#process .steps')]).forEach(e=>once(e,()=>show([e])));
+  list(q('#plans'),{stagger:i=>[0,.08,.14][i]||i*.07});
+  const pr=hide([q('#pricing .own'),q('#pricing .offer')]);once(pr[0],()=>show(pr));
+
+  /* add-ons: the card stamps itself and the offer drops onto the lock screen; the loyalty numbers count up */
+  const adds=qa('#addons .add');
+  adds.forEach((a,k)=>{hide([a]);
+    if(k===0){
+      const st=qa('.wc-row u.on',a),lk=q('.lock',a);
+      g.set(st,{scale:.6,opacity:0});g.set(lk,{y:-14,opacity:0});
+      once(a,()=>{g.timeline().add(show([a],{duration:1}),0)
+        .to(st,{scale:1,opacity:1,duration:.45,ease:'back.out(1.7)',stagger:i=>[0,.16,.29,.39][i]},.45)
+        .to(lk,{y:0,opacity:1,duration:.8,ease:E},1.15)},'top 82%');
+    }else{
+      const nums=qa('.tab-stats b',a).map(b=>{const n=+b.textContent||0;b.textContent='0';return [b,n]});
+      once(a,()=>{show([a],{duration:1});
+        nums.forEach(([b,n],i)=>{const o={v:0};g.to(o,{v:n,duration:1.4,delay:.35+i*.12,ease:'power2.out',onUpdate(){b.textContent=Math.round(o.v)}})})},'top 82%');
+    }
+  });
+
+  /* contact, and the OM line draws itself again at the very end */
+  const ct=q('#contact');
+  if(ct){const els=hide([...qa('h2 span',ct),q('.lead',ct),q('.cta',ct),q('.mail',ct)]);once(els[0],()=>show(els,{stagger:.08}));}
+  const fm=q('footer .mark');
+  if(fm){const o=q('.o',fm),m=q('.m',fm),bar=q('.bar',fm);
+    g.set([o,m],{strokeDasharray:1,strokeDashoffset:1});g.set(bar,{scaleX:0,transformOrigin:'0% 50%'});
+    once(fm,()=>g.timeline().to(o,{strokeDashoffset:0,duration:1.1,ease:'power2.inOut'},0).to(m,{strokeDashoffset:0,duration:1,ease:'power2.inOut'},.45).to(bar,{scaleX:1,duration:.5,ease:E},1.25),'top 98%');}
+
+  /* a language switch changes heights: measure again */
+  const lb=q('#lang');if(lb)lb.addEventListener('click',()=>{lists.forEach(r=>{if(r.box.classList.contains('gs-k'))bind(r)});requestAnimationFrame(()=>ST.refresh())});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ST.refresh());
+
+  /* Lenis: smooth wheel scrolling on a laptop or desktop, loaded only there */
+  if(fine){const s=document.createElement('script');s.src='vendor/lenis.min.js';s.onload=()=>{if(!window.Lenis)return;
+    const ln=new Lenis({lerp:.1});window.omLenis=ln;ln.on('scroll',ST.update);g.ticker.add(t=>ln.raf(t*1000));g.ticker.lagSmoothing(0)};
+    document.head.appendChild(s)}
+});
 </script>
 </body>
 </html>
