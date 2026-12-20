@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-pal="b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوبا | نظام انتظار وولاء للمقاهي والمطاعم</title>
+<meta name="description" content="نظام انتظار وولاء للمقاهي والمطاعم بالكويت: جوال الزبون يرن لما يجهز طلبه، وبطاقة اختام بمحفظة الجوال، وتقييمات قوقل بضغطة. بدون تطبيق وبدون بيجر.">
+<meta property="og:title" content="لوبا | نظام انتظار وولاء للمقاهي والمطاعم">
+<meta property="og:description" content="جوال زبونك يرن لما يجهز طلبه، وبطاقة اختام بمحفظته. بدون تطبيق وبدون بيجر.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://omarmotionstudio.github.io/loopa/og.jpg">
+<meta property="og:url" content="https://omarmotionstudio.github.io/loopa/">
+<link rel="canonical" href="https://omarmotionstudio.github.io/loopa/">
+<meta property="og:locale" content="ar_KW">
+<meta name="theme-color" content="#0e5a61">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e5a61'/%3E%3Cpath d='M16 6a10 10 0 1 1-9.4 6.6' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23ff9a6b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+:root[data-pal=a]{--bg:light-dark(#fbf8fc,#1a0f20);--ink:light-dark(#24112d,#f6eef8);--mute:light-dark(#6c5976,#bfaec7);
+--blue:#3d1a4f;--blue2:light-dark(#f1e9f4,#2a1833);--coral:#ffc23a;--accink:#2a1700;--onb:#f1dff6;--line:light-dark(#e6dbea,#3a2645);--card:light-dark(#ffffff,#22142a);--deep:#160a1c}
+:root,:root[data-pal=b]{--bg:light-dark(#f6f6f3,#0b1f22);--ink:light-dark(#10292c,#e9f3f2);--mute:light-dark(#4f6a6c,#a3bcbd);
+--blue:#0e5a61;--blue2:light-dark(#e3efee,#123236);--coral:#ff9a6b;--accink:#2b0f02;--onb:#d3ece9;--line:light-dark(#d6e3e2,#1f4246);--card:light-dark(#ffffff,#0f2a2d);--deep:#061517}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 18px}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:700}
+h2{font-size:clamp(28px,5.4vw,44px)}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:500 16px "Readex Pro",sans-serif;text-decoration:none;cursor:pointer}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.b1{background:var(--coral);color:var(--accink)}
+.b2{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+/* top */
+nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:21px;text-decoration:none}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+/* hero */
+.hero{background:var(--blue);color:#fff;padding:26px 0 0;overflow:hidden}
+.hero .w{display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+.hero h1{font-size:clamp(36px,8.6vw,62px);letter-spacing:-.5px}
+.hero .sub{font-size:17px;color:var(--onb);margin:16px 0 22px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pills span{background:rgba(255,255,255,.12);border-radius:999px;padding:5px 12px;font-size:14px}
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px;padding-bottom:30px}
+.phone{width:min(300px,86vw);aspect-ratio:9/18.5;background:var(--deep);border-radius:42px;padding:11px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.scr{--ink:#1e1e24;--mute:#6b6b76;--blue2:#f0eef2;--line:#cfcbd6;height:100%;border-radius:32px;background:#fff;color:var(--ink);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.scr .top{display:flex;align-items:center;gap:9px;padding:20px 16px 10px}
+.cl{width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--coral);display:grid;place-items:center;font-weight:700;font-size:15px}
+.scr .top b{font-size:15px}.scr .top small{display:block;color:var(--mute);font-size:12px}
+.view{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 16px 18px;gap:10px}
+.num{font-size:13px;color:var(--mute)}.num b{display:block;font-size:46px;color:var(--ink);line-height:1}
+.ring{width:150px;height:150px;position:relative;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring .t{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.ring .t small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.note{font-size:13px;color:var(--mute)}
+.ready{background:var(--coral);color:var(--accink)}
+.ready .num,.ready .num b,.ready .note{color:var(--accink)}
+.bell{width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 26px rgba(255,255,255,0)}}
+.sbtn{width:100%;min-height:44px;border-radius:14px;border:0;font:500 15px "Readex Pro",sans-serif;cursor:pointer}
+.sb1{background:var(--ink);color:#fff}.sb2{background:var(--blue2);color:var(--ink)}
+.cups{display:flex;gap:7px;justify-content:center}
+.cups i{width:32px;height:32px;border-radius:50%;border:2px dashed var(--line);display:block}
+.cups i.on{background:var(--blue);border:2px solid var(--blue)}
+.cups i.new{animation:pop .6s}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.stars{color:#f5a623;font-size:22px;letter-spacing:3px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ctrl .btn{min-height:44px;font-size:15px}
+.hint{font-size:13px;color:var(--onb)}
+/* sections */
+section{padding:64px 0}
+.lead{color:var(--mute);font-size:17px;margin-top:12px;max-width:40em}
+.flow{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);counter-reset:s}
+.flow li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--blue2);border-radius:20px;padding:16px}
+.flow li::before{counter-increment:s;content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:19px}
+.flow li:last-child{background:var(--coral);color:var(--accink)}
+.flow li:last-child::before{background:var(--accink);color:var(--coral)}
+.flow b{display:block;font-size:17px}.flow span{font-size:15px;opacity:.85}
+.groups{display:grid;gap:28px;margin-top:34px;grid-template-columns:minmax(0,1fr)}
+.groups h3{font-size:20px;padding-bottom:10px;border-bottom:2px solid var(--blue);margin-bottom:6px}
+.groups ul{list-style:none;padding:0;margin:0}
+.groups li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.groups li svg{flex:none;margin-top:3px;color:var(--blue)}
+.groups li b{display:block}.groups li span{color:var(--mute);font-size:15px}
+.band{background:var(--blue);color:#fff}
+.band .lead{color:var(--onb)}
+.stats{display:grid;gap:12px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stats div{background:rgba(255,255,255,.1);border-radius:18px;padding:16px}
+.stats b{display:block;font-size:34px;font-weight:700}
+.stats span{font-size:14px;color:var(--onb)}
+.bars{margin-top:22px;background:rgba(255,255,255,.08);border-radius:18px;padding:16px}
+.bars p{font-size:14px;color:var(--onb);margin-bottom:10px}
+.bar{display:grid;grid-template-columns:62px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:13px;margin:6px 0}
+.bar i{display:block;height:12px;border-radius:6px;background:#fff}
+.bar i.pk{background:var(--coral)}
+.small{font-size:13px;opacity:.75;margin-top:12px}
+/* pricing */
+.toggle{display:inline-flex;background:var(--blue2);border-radius:999px;padding:4px;margin-top:22px}
+.toggle button{min-height:42px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:500 15px "Readex Pro",sans-serif;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--blue);color:#fff}
+.plans{display:grid;gap:14px;margin-top:24px;grid-template-columns:minmax(0,1fr)}
+.plan{border:1.5px solid var(--line);border-radius:24px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:12px}
+.plan.hot{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.plan .tag{align-self:flex-start;background:var(--coral);color:var(--accink);font-size:13px;border-radius:999px;padding:3px 11px}
+.plan h3{font-size:22px}
+.plan .for{color:var(--mute);font-size:15px}
+.price{font-size:40px;font-weight:700;line-height:1}
+.price small{font-size:15px;font-weight:400;color:var(--mute)}
+.plan ul{list-style:none;padding:0;margin:0;font-size:15px}
+.plan li{padding:6px 0;display:flex;gap:9px}
+.plan li::before{content:"";flex:none;width:7px;height:13px;margin:5px 6px 0 5px;border:solid var(--blue);border-width:0 2.6px 2.6px 0;transform:rotate(45deg)}
+.plan .btn{margin-top:auto;background:var(--blue);color:#fff}
+.plan.hot .btn{background:var(--coral);color:var(--accink)}
+.extra{margin-top:18px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.extra div{background:var(--blue2);border-radius:18px;padding:14px 16px;font-size:15px}
+.extra b{display:block;font-size:17px}
+/* setup + faq */
+.steps3{display:grid;gap:12px;margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps3 div{border-top:3px solid var(--coral);padding-top:12px}
+.steps3 b{display:block;font-size:18px;margin-bottom:4px}
+.steps3 span{color:var(--mute);font-size:15px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:500;font-size:17px;list-style:none}
+summary::after{content:"+";margin-inline-start:auto;font-size:24px;color:var(--blue)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding:0 0 14px}
+.faq{margin-top:20px;max-width:780px}
+.end{background:var(--coral);color:var(--accink);text-align:center}
+.end h2{max-width:16em;margin:0 auto}
+.end p{margin:12px auto 22px;max-width:32em}
+.end .btn{background:var(--accink);color:#fff}
+.sample{font-size:13px;margin-top:14px;opacity:.8}
+.pick{position:fixed;inset-inline-start:12px;bottom:12px;z-index:8;display:flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 12px;font-size:13px;box-shadow:0 8px 24px -10px rgba(0,0,0,.35)}
+.pick button{width:36px;height:36px;border-radius:50%;border:3px solid var(--card);cursor:pointer;box-shadow:0 0 0 1.5px var(--line)}
+.pick button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
+.toast{position:fixed;bottom:70px!important;inset-inline:16px;bottom:16px;margin:0 auto;max-width:420px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px;font-size:15px;transform:translateY(140%);transition:transform .3s;z-index:9}
+.toast.show{transform:none}
+footer{padding:26px 0;font-size:14px;color:var(--mute)}
+footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:760px){
+.flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.groups{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:960px){
+.hero{padding-top:56px}
+.hero .w{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
+section{padding:90px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="w">
+<a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 1 1-11.3 8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M2 9l3 4 4-3" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="3.6" fill="var(--coral)"/></svg>لوبا</a>
+<a class="btn b1" href="#plans">الباقات</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="w">
+<div>
+<h1>زبونك ينتظر براحته، ويرجع لك</h1>
+<p class="sub">صفحة انتظار ترن على جوال الزبون لما يجهز طلبه، وبطاقة اختام بمحفظته، وتقييمات قوقل بضغطة. كلها بشعار قهوتك او مطعمك، بدون تطبيق وبدون اجهزة بيجر</p>
+<div class="cta"><a class="btn b1" href="#plans">اطلب تجربة</a><a class="btn b2" href="#how">كيف يشتغل</a></div>
+<div class="pills"><span>يشتغل جنب كاشيرك</span><span>عربي وانجليزي</span><span>Google Wallet وApple Wallet</span></div>
+</div>
+<div class="stage">
+<div class="phone"><div class="scr" id="scr">
+<div class="top"><div class="cl">ب</div><div><b>قهوة البحر</b><small>مثال لقهوة</small></div></div>
+<div class="view" id="view"></div>
+</div></div>
+<div class="ctrl" id="ctrl"></div>
+<p class="hint" id="hint">جرب بنفسك: انت الباريستا وهذا جوال الزبون</p>
+</div>
+</div></header>
+
+<section id="how"><div class="w">
+<h2>طلب واحد، وزبون يرجع</h2>
+<p class="lead">من لحظة الدفع لين يطلع من الباب، كل خطوة تخدم قهوتك</p>
+<ol class="flow">
+<li><div><b>الكاشير يدخل رقم الطلب</b><span>ويختار كم دقيقة يحتاج: 3 او 5 او 8</span></div></li>
+<li><div><b>الزبون يلمس الملصق</b><span>ملصق NFC او باركود على الكاونتر، وتنفتح صفحة طلبه بشعارك</span></div></li>
+<li><div><b>يشوف العداد ويقعد براحته</b><span>بالسيارة او على الطاولة، يعرف كم باقي</span></div></li>
+<li><div><b>جواله يرن اول ما يجهز</b><span>ويقدر يرد بزر «جاي بالطريق»</span></div></li>
+<li><div><b>ياخذ ختم ويقيمك</b><span>ختم ببطاقته بالمحفظة، وطلب تقييم قوقل، وزر انستقرام</span></div></li>
+<li><div><b>يرجع لك</b><span>البطاقة بجيبه تذكره، والكوب المجاني يستناه</span></div></li>
+</ol>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+<h2>كل شي بمكان واحد</h2>
+<div class="groups" id="groups"></div>
+</div></section>
+
+<section class="band"><div class="w">
+<h2>اعرف قهوتك بالارقام</h2>
+<p class="lead">كل طلب ينحسب وقته، من الدفع لين الاستلام. تنزل التقرير PDF او Excel لاي فترة تبيها</p>
+<div class="stats"><div><b>112</b><span>طلب اليوم</span></div><div><b>4:20</b><span>متوسط التحضير بالدقيقة</span></div><div><b>38</b><span>بطاقة اختام جديدة هالاسبوع</span></div><div><b>+21</b><span>تقييم قوقل هالشهر</span></div></div>
+<div class="bars" id="bars"><p>الطلبات حسب الساعة</p></div>
+<p class="small">ارقام توضيحية لمثال، مو لقهوة حقيقية</p>
+</div></section>
+
+<section id="plans"><div class="w">
+<h2>اختار اللي يناسب قهوتك</h2>
+<p class="lead">بدون شراء اجهزة وبدون عقد طويل. راسلنا ونجهز لك تجربة بشعار قهوتك، وتقدر ترقي متى ما تبي</p>
+<div class="plans" id="planList"></div>
+<div class="extra">
+<div><b>نجهز كل شي من عندنا</b>ملصقات NFC وباركودات مطبوعة، وتركيب شعارك والوانك والمنيو</div>
+<div><b>اكثر من فرع؟</b>كل فرع له شاشته واكواده، والتقارير كلها بحساب واحد</div>
+<div><b>سلسلة او شي خاص؟</b>طلب اونلاين وموقع للقهوة وكاشير كامل ومخزون، نفصله على قد قهوتك</div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+<h2>تبدا خلال يوم</h2>
+<div class="steps3">
+<div><b>ترسل شعارك والمنيو</b><span>بالدايركت، وتختار الوان الصفحة</span></div>
+<div><b>نجهز حسابك والملصقات</b><span>صفحة باسم قهوتك، وحساب للكاشير، وملصقات جاهزة للكاونتر والطاولات</span></div>
+<div><b>تفتح الشاشة وتبدا</b><span>على جهاز الكاشير نفسه او اي ايباد، وزبائنك يبدون ينتظرون براحتهم</span></div>
+</div>
+<div class="faq" id="faq"></div>
+</div></section>
+
+<section class="end"><div class="w">
+<h2>خل كل طلب يجيب لك زيارة ثانية</h2>
+<p>اطلب تجربة لقهوتك، ونجهز لك صفحة بشعارك تشوفها قبل لا تشترك</p>
+<a class="btn" id="ask" href="https://ig.me/m/kw.loopa" target="_blank" rel="noopener">راسلنا ونجهز لك تجربة</a>
+<p class="sample">نرد عليك بالدايركت بحساب kw.loopa</p>
+</div></section>
+
+<footer><div class="w">لوبا من Omar Motion Studio · <a href="https://www.instagram.com/kw.loopa/" target="_blank" rel="noopener">انستقرام kw.loopa</a></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ico=d=>`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const groups=[
+{t:'وقت الانتظار',i:[
+['صفحة انتظار بشعارك','تنفتح من ملصق او باركود، بدون تطبيق ولا تسجيل','M6 3h12v18H6zM10 18h4'],
+['عداد ورنة','عداد تنازلي حي، وتنبيه بصوت لما يجهز الطلب','M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4'],
+['زر «جاي بالطريق»','الزبون يرد عليك وانت تعرف انه جاي','M5 12h14M13 6l6 6-6 6'],
+['شاشة استلام','رقم الطلب يطلع فوق الكاونتر للي جواله طافي','M3 5h18v11H3zM8 20h8']]},
+{t:'الولاء والتسويق',i:[
+['بطاقة اختام بالمحفظة','على رقم الزبون، بـ Google Wallet وApple Wallet','M3 7h18v12H3zM3 11h18'],
+['تقييمات قوقل','بعد الاستلام نطلب التقييم بضغطة وحدة','M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'],
+['متابعين انستقرام','زر حسابك يطلع للزبون باحسن لحظة','M4 4h16v16H4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'],
+['اعلان منتجك الجديد','صورة وعرض يشوفهم الزبون وهو ينتظر','M4 14V8l12-4v14L4 14zM16 8h2a3 3 0 0 1 0 6h-2']]},
+{t:'لصاحب القهوة',i:[
+['شاشة كاشير سهلة','تنفتح جنب نظامك، تضيف الطلب بثواني','M4 4h16v12H4zM2 20h20'],
+['منيو رقمي','بتصميم قهوتك، تعدل الاسعار بنفسك','M5 3h14v18H5zM9 8h6M9 12h6M9 16h4'],
+['تقارير وذروة','اوقات الذروة ووقت التحضير لكل فرع','M4 20V10M10 20V4M16 20v-8M22 20H2'],
+['دعم مباشر','نرد عليك ونعدل لك متى ما احتجت','M4 20l1.5-4A8 8 0 1 1 9 19z']]}];
+$('groups').innerHTML=groups.map(g=>`<div><h3>${g.t}</h3><ul>${g.i.map(([a,b,d])=>`<li>${ico(d)}<div><b>${a}</b><span>${b}</span></div></li>`).join('')}</ul></div>`).join('');
+
+const hrs=[['7 ص',34],['8 ص',72],['9 ص',58],['12 م',40],['4 م',66],['8 م',100],['10 م',61]];
+$('bars').innerHTML+=hrs.map(([h,v])=>`<div class="bar"><span>${h}</span><i class="${v===100?'pk':''}" style="width:${v}%"></i><span>${Math.round(v*.28)}</span></div>`).join('');
+
+const plans=[
+{n:'ختم',f:'للقهوة اللي تبي زبائن يرجعون',l:['بطاقة اختام على رقم الزبون','Google Wallet وApple Wallet','انت تحدد عدد الاختام والهدية','ملصقات وباركود للطاولات','ختم بضغطة من الكاشير']},
+{n:'كامل',f:'الانتظار والولاء مع بعض',hot:1,l:['كل اللي بباقة انتظار','كل اللي بباقة ختم','منيو رقمي بتصميم قهوتك','اعلان منتجك الجديد بصفحة الانتظار','رسايل لبطاقات زبائنك بالمحفظة']},
+{n:'انتظار',f:'وداعا للزحمة عند الكاونتر',l:['صفحة انتظار بشعارك ورنة','عداد بالدقايق اللي يحددها الكاشير','زر «جاي بالطريق» وشاشة استلام','تقييم قوقل وزر انستقرام','تقارير PDF وExcel']}];
+const draw=()=>{
+const order=innerWidth<760?[1,2,0]:[0,1,2];
+$('planList').innerHTML=order.map(i=>plans[i]).map(p=>`<div class="plan${p.hot?' hot':''}">${p.hot?'<span class="tag">الانسب لاغلب المقاهي</span>':''}<h3>${p.n}</h3><p class="for">${p.f}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn" data-p="${p.n}">اطلب تجربة ${p.n}</button></div>`).join('');
+};
+draw();let lw=innerWidth;addEventListener('resize',()=>{if((lw<760)!==(innerWidth<760)){lw=innerWidth;draw()}});
+
+const faq=[
+['هل الزبون يحتاج يحمل تطبيق؟','لا. يلمس الملصق او يمسح الباركود بكاميرا جواله، وتنفتح صفحة طلبه على طول'],
+['هل يرن الجوال وهو مقفل؟','على اندرويد نعم. على الايفون يرن لما الزبون يضيف الصفحة للشاشة الرئيسية، ولو ما ضافها ترن والصفحة مفتوحة'],
+['لازم اشتري جهاز؟','لا. شاشة الكاشير تنفتح على جهاز الكاشير اللي عندك او اي ايباد او لابتوب'],
+['اقدر احط شعاري والواني؟','نعم. الصفحة والبطاقة والمنيو كلها باسم قهوتك وشعارها والوانها'],
+['شنو لو الزبون جواله طافي؟','رقم طلبه يطلع على شاشة الاستلام فوق الكاونتر، والباريستا ينادي عليه عادي'],
+['اقدر اوقف الاشتراك؟','نعم، الاشتراك شهري وتوقفه متى ما تبي']];
+$('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+let t;const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(t);t=setTimeout(()=>e.classList.remove('show'),3200)};
+document.addEventListener('click',e=>{
+const pk=e.target.closest('.pick [data-pal]');if(pk){document.documentElement.dataset.pal=pk.dataset.pal;document.querySelectorAll('.pick button').forEach(x=>x.setAttribute('aria-pressed',x===pk));return}
+const b=e.target.closest('[data-p]');if(b)window.open('https://ig.me/m/kw.loopa','_blank','noopener');
+});
+
+/* live demo */
+const R=62,C=2*Math.PI*R;let left=225,tick,stamps=3,state='wait';
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const view=$('view'),ctrl=$('ctrl'),scr=$('scr'),hint=$('hint');
+const render=()=>{
+scr.classList.toggle('ready',state==='ready');
+if(state==='wait'){
+view.innerHTML=`<div class="num">طلبك رقم<b>042</b></div><div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--blue2)" stroke-width="10"/><circle id="arc" cx="75" cy="75" r="${R}" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><div class="t"><span id="tm">${fmt(left)}</span><small>باقي تقريبا</small></div></div><p class="note">اقعد براحتك، جوالك بيرن لما يجهز</p>`;
+ctrl.innerHTML=`<button class="btn b1" id="go">اضغط «جاهز»</button>`;hint.textContent='جرب بنفسك: انت الباريستا وهذا جوال الزبون';
+upd();
+}else if(state==='ready'){
+view.innerHTML=`<div class="bell"><svg width="46" height="46" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" fill="none" stroke="var(--accink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="num">طلبك جاهز<b>042</b></div><p class="note">تفضل على الكاونتر</p><button class="sbtn sb1" id="otw">جاي بالطريق</button>`;
+ctrl.innerHTML=`<button class="btn b1" id="got">اضغط «تم الاستلام»</button>`;hint.textContent='الجوال يرن ويتكرر لين يرد الزبون';
+}else{
+view.innerHTML=`<p style="font-weight:700;font-size:17px">شكرا لك، بالعافية</p><div class="cups">${[0,1,2,3,4].map(i=>`<i class="${i<stamps?'on':''}${i===stamps-1?' new':''}"></i>`).join('')}</div><p class="note">باقي ${5-stamps} وكوبك الخامس علينا</p><button class="sbtn sb2">اضف البطاقة لمحفظتك</button><div class="stars">★★★★★</div><button class="sbtn sb1">قيمنا على قوقل</button>`;
+ctrl.innerHTML=`<button class="btn b2" id="again">طلب جديد</button>`;hint.textContent='ختم جديد، وطلب تقييم، والبطاقة بمحفظته';
+}};
+const upd=()=>{const a=document.getElementById('arc'),m=document.getElementById('tm');if(a)a.style.strokeDashoffset=C*(1-left/240);if(m)m.textContent=fmt(left)};
+tick=setInterval(()=>{if(state==='wait'&&left>15){left--;upd()}},1000);
+ctrl.addEventListener('click',e=>{
+const id=e.target.id;
+if(id==='go'){state='ready';render();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(_){}}
+if(id==='got'){state='done';stamps=Math.min(stamps+1,4);render()}
+if(id==='again'){state='wait';left=225;if(stamps>=4)stamps=2;render()}
+});
+view.addEventListener('click',e=>{if(e.target.id==='otw'){e.target.textContent='وصلت رسالتك للباريستا';e.target.disabled=true}});
+render();
+}
+</script>
+</body>
+</html>
