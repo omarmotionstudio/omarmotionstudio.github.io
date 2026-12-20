@@ -138,18 +138,25 @@ summary::after{content:"+";margin-inline-start:auto;font-size:24px;color:var(--b
 details[open] summary::after{content:"–"}
 details p{color:var(--mute);padding:0 0 14px}
 .faq{margin-top:20px;max-width:780px}
-.end{background:var(--coral);color:var(--accink);text-align:center}
+.end{background:#0a2629;color:#e9f3f2;text-align:center;padding-block:72px}
 .end h2{max-width:16em;margin:0 auto}
-.end p{margin:12px auto 22px;max-width:32em}
-.end .btn{background:var(--accink);color:#fff}
+.end-sub{margin:18px auto 30px;max-width:30em;color:#b9d2d0;font-size:clamp(18px,1.9vw,22px)}
+.end .end-btn{background:var(--coral);color:var(--accink);min-height:64px;padding:0 44px;font-size:clamp(18px,1.8vw,21px);border-radius:20px}
+.end-alt{margin:26px 0 0;color:#b9d2d0;font-size:17px}
+.end-alt a{color:var(--coral);font-weight:700;text-decoration:none}
 .sample{font-size:13px;margin-top:14px;opacity:.8}
 .pick{position:fixed;inset-inline-start:12px;bottom:12px;z-index:8;display:flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 12px;font-size:13px;box-shadow:0 8px 24px -10px rgba(0,0,0,.35)}
 .pick button{width:36px;height:36px;border-radius:50%;border:3px solid var(--card);cursor:pointer;box-shadow:0 0 0 1.5px var(--line)}
 .pick button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
 .toast{position:fixed;bottom:70px!important;inset-inline:16px;bottom:16px;margin:0 auto;max-width:420px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px;font-size:15px;transform:translateY(140%);transition:transform .3s;z-index:9}
 .toast.show{transform:none}
-footer{padding:26px 0;font-size:14px;color:var(--mute)}
-footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+footer{background:#061517;color:#a3bcbd;padding:44px 0 28px;font-size:16px}
+.flogo{display:inline-flex;align-items:center;gap:9px;color:#fff;font-weight:700;font-size:22px;text-decoration:none}
+.ftag{margin:14px 0 22px}
+.flinks{display:flex;flex-wrap:wrap;gap:12px 26px;padding-bottom:24px;border-bottom:1px solid #1f4246}
+.flinks a{color:#d3ece9;text-decoration:none}
+.flinks a:hover{color:var(--coral)}
+.fbottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:20px;font-size:14px}
 @media(min-width:760px){
 .flow{grid-template-columns:repeat(3,minmax(0,1fr))}
 .groups{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -199,7 +206,7 @@ section{padding:90px 0}
 </ol>
 </div></section>
 
-<section style="padding-top:0"><div class="w">
+<section id="features" style="padding-top:0"><div class="w">
 <h2 class="hd"><span class="vh">كل شي بمكان واحد</span><span class="hdi" aria-hidden="true" style="width:7.344em;aspect-ratio:1175/208;-webkit-mask-image:url(h/h2_2.png);mask-image:url(h/h2_2.png)"></span></h2>
 <div class="groups" id="groups"></div>
 </div></section>
@@ -223,7 +230,7 @@ section{padding:90px 0}
 </div>
 </div></section>
 
-<section style="padding-top:0"><div class="w">
+<section id="questions" style="padding-top:0"><div class="w">
 <h2 class="hd"><span class="vh">تبدا خلال يوم</span><span class="hdi" aria-hidden="true" style="width:5.225em;aspect-ratio:836/208;-webkit-mask-image:url(h/h2_5.png);mask-image:url(h/h2_5.png)"></span></h2>
 <div class="steps3">
 <div><b>ترسل شعارك والمنيو</b><span>بالدايركت، وتختار الوان الصفحة</span></div>
@@ -233,14 +240,21 @@ section{padding:90px 0}
 <div class="faq" id="faq"></div>
 </div></section>
 
-<section class="end"><div class="w">
+<section class="end" id="order"><div class="w">
 <h2 class="hd"><span class="vh">خل كل طلب يجيب لك زيارة ثانية</span><span class="hdi" aria-hidden="true" style="width:12.181em;aspect-ratio:1949/208;-webkit-mask-image:url(h/h2_6.png);mask-image:url(h/h2_6.png)"></span></h2>
-<p>اطلب تجربة لقهوتك، ونجهز لك صفحة بشعارك تشوفها قبل لا تشترك</p>
-<a class="btn" id="ask" href="https://ig.me/m/kw.loopa" target="_blank" rel="noopener">راسلنا ونجهز لك تجربة</a>
-<p class="sample">نرد عليك بالدايركت بحساب kw.loopa</p>
+<p class="end-sub">اطلب لوبا لقهوتك او مطعمك، ونرد عليك خلال يوم عمل</p>
+<a class="btn end-btn" id="ask" href="https://ig.me/m/kw.loopa" target="_blank" rel="noopener">اطلب تجربة الحين</a>
+<p class="end-alt">او راسلنا بالانستقرام <a href="https://www.instagram.com/kw.loopa/" target="_blank" rel="noopener" dir="ltr">@kw.loopa</a></p>
 </div></section>
 
-<footer><div class="w">لوبا من Omar Motion Studio · <a href="https://www.instagram.com/kw.loopa/" target="_blank" rel="noopener">انستقرام kw.loopa</a></div></footer>
+<footer><div class="w">
+<a class="flogo" href="#top"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 1 1-11.3 8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M2 9l3 4 4-3" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="3.6" fill="var(--coral)"/></svg>لوبا</a>
+<p class="ftag">لوبا · نظام انتظار وولاء للمقاهي والمطاعم بالكويت</p>
+<nav class="flinks" aria-label="روابط الموقع">
+<a href="#features">المزايا</a><a href="#how">كيف يشتغل</a><a href="#plans">الباقات</a><a href="#questions">الاسئلة</a><a href="https://ig.me/m/kw.loopa" target="_blank" rel="noopener">اطلب تجربة</a><a href="https://www.instagram.com/kw.loopa/" target="_blank" rel="noopener">انستقرام</a>
+</nav>
+<div class="fbottom"><span>© 2026 لوبا. كل الحقوق محفوظة.</span><span>تصميم وتطوير Omar Motion Studio</span></div>
+</div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
